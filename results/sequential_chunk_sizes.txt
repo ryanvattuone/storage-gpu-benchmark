@@ -1,0 +1,135 @@
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 383.126 ms
+Copy time: 1341.92 ms
+Compute time: 656.717 ms
+Total time: 3.59099 s
+Throughput: 0.29901 GB/s
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 150.263 ms
+Copy time: 1308.9 ms
+Compute time: 627.527 ms
+Total time: 3.2599 s
+Throughput: 0.329379 GB/s
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 150.531 ms
+Copy time: 1358.62 ms
+Compute time: 698.838 ms
+Total time: 3.33858 s
+Throughput: 0.321616 GB/s
+Strategy: Sequential
+Chunk size: 1048576 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 117.154 ms
+Copy time: 201.623 ms
+Compute time: 46.0996 ms
+Total time: 0.464021 s
+Throughput: 2.314 GB/s
+Strategy: Sequential
+Chunk size: 1048576 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 126.698 ms
+Copy time: 189.293 ms
+Compute time: 52.5436 ms
+Total time: 0.464381 s
+Throughput: 2.3122 GB/s
+Strategy: Sequential
+Chunk size: 1048576 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 134.423 ms
+Copy time: 272.637 ms
+Compute time: 57.0676 ms
+Total time: 0.5604 s
+Throughput: 1.91603 GB/s
+Strategy: Sequential
+Chunk size: 4194304 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 143.446 ms
+Copy time: 109.619 ms
+Compute time: 13.6624 ms
+Total time: 0.296813 s
+Throughput: 3.61757 GB/s
+Strategy: Sequential
+Chunk size: 4194304 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 154.309 ms
+Copy time: 111.548 ms
+Compute time: 15.1812 ms
+Total time: 0.313158 s
+Throughput: 3.42876 GB/s
+Strategy: Sequential
+Chunk size: 4194304 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 130.148 ms
+Copy time: 110.075 ms
+Compute time: 15.4923 ms
+Total time: 0.286288 s
+Throughput: 3.75057 GB/s
+Strategy: Sequential
+Chunk size: 16777216 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 162.226 ms
+Copy time: 96.1683 ms
+Compute time: 7.64915 ms
+Total time: 0.277626 s
+Throughput: 3.86759 GB/s
+Strategy: Sequential
+Chunk size: 16777216 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 178.041 ms
+Copy time: 100.634 ms
+Compute time: 8.48534 ms
+Total time: 0.302126 s
+Throughput: 3.55395 GB/s
+Strategy: Sequential
+Chunk size: 16777216 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 158.79 ms
+Copy time: 104.575 ms
+Compute time: 8.9135 ms
+Total time: 0.286579 s
+Throughput: 3.74676 GB/s
+Strategy: Sequential
+Chunk size: 67108864 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 169.478 ms
+Copy time: 105.906 ms
+Compute time: 10.2909 ms
+Total time: 0.292052 s
+Throughput: 3.67654 GB/s
+Strategy: Sequential
+Chunk size: 67108864 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 194.705 ms
+Copy time: 192.955 ms
+Compute time: 12.7234 ms
+Total time: 0.425818 s
+Throughput: 2.5216 GB/s
+Strategy: Sequential
+Chunk size: 67108864 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 188.682 ms
+Copy time: 186.301 ms
+Compute time: 17.0906 ms
+Total time: 0.442087 s
+Throughput: 2.4288 GB/s

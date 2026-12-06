@@ -1,0 +1,20 @@
+# Generated datasets
+data/*.bin
+
+# Compiled executables
+test
+sequential
+prefetch
+pipeline
+
+# Build artifacts
+build/
+*.o
+*.out
+
+# Python environment
+.venv/
+__pycache__/
+
+# Editor files
+.vscode/

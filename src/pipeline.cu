@@ -1,0 +1,326 @@
+
+#include <iostream>
+#include <fstream>
+#include <chrono>
+#include <cstdint>
+#include <cstdlib>
+#include <string>
+#include <thread>
+#include <mutex>
+#include <condition_variable>
+#include <cuda_runtime.h>
+
+#define CUDA_CHECK(call)                                      \
+    do {                                                      \
+        cudaError_t err = (call);                             \
+        if (err != cudaSuccess) {                             \
+            std::cerr << cudaGetErrorString(err) << std::endl; \
+            exit(EXIT_FAILURE);                               \
+        }                                                     \
+    } while (0)
+
+// GPU computation (same as sequential and prefetch)
+__global__ void compute(uint32_t* data, size_t n, int iterations) {
+    size_t i = blockIdx.x * blockDim.x + threadIdx.x;
+
+    if (i < n) {
+        uint32_t x = data[i];
+
+        for (int j = 0; j < iterations; j++) {
+            x = x * 1664525u + 1013904223u;
+        }
+
+        data[i] = x;
+    }
+}
+
+int main(int argc, char** argv) {
+    using Clock = std::chrono::steady_clock;
+
+    // Configuration
+    const char* filename = argc > 1 ? argv[1] : "data/dataset.bin";
+    size_t chunk_size = argc > 2 ? std::stoull(argv[2]) : 1048576;
+    int iterations = argc > 3 ? std::stoi(argv[3]) : 10;
+
+    if (chunk_size == 0 || chunk_size % sizeof(uint32_t) != 0 ||
+        iterations < 1) {
+        std::cerr << "Invalid chunk size or iterations\n";
+        return 1;
+    }
+
+    // Open the dataset
+    std::ifstream file(filename, std::ios::binary);
+
+    if (!file) {
+        std::cerr << "Failed to open dataset\n";
+        return 1;
+    }
+
+    const int BUFFER_COUNT = 2;
+
+    // Allocate CPU and GPU buffers
+    uint32_t* host_buffers[BUFFER_COUNT];
+    uint32_t* device_buffers[BUFFER_COUNT];
+
+    // Independent CUDA streams
+    cudaStream_t streams[BUFFER_COUNT];
+
+    // Timing events for each stream
+    cudaEvent_t copy_start[BUFFER_COUNT];
+    cudaEvent_t copy_stop[BUFFER_COUNT];
+    cudaEvent_t compute_start[BUFFER_COUNT];
+    cudaEvent_t compute_stop[BUFFER_COUNT];
+
+    for (int i = 0; i < BUFFER_COUNT; i++) {
+        CUDA_CHECK(cudaMallocHost(&host_buffers[i], chunk_size));
+        CUDA_CHECK(cudaMalloc(&device_buffers[i], chunk_size));
+
+        CUDA_CHECK(cudaStreamCreateWithFlags(
+            &streams[i], cudaStreamNonBlocking
+        ));
+
+        CUDA_CHECK(cudaEventCreate(&copy_start[i]));
+        CUDA_CHECK(cudaEventCreate(&copy_stop[i]));
+        CUDA_CHECK(cudaEventCreate(&compute_start[i]));
+        CUDA_CHECK(cudaEventCreate(&compute_stop[i]));
+    }
+
+    // Track buffer states
+    bool ready[BUFFER_COUNT] = {};
+    bool in_flight[BUFFER_COUNT] = {};
+    size_t bytes_in_buffer[BUFFER_COUNT] = {};
+
+    bool finished = false;
+    bool read_error = false;
+
+    std::mutex mtx;
+    std::condition_variable cv;
+
+    // Performance measurements
+    double read_time = 0;
+    double copy_time = 0;
+    double compute_time = 0;
+    size_t total_bytes = 0;
+
+    // Wait for a previous GPU operation and collect its timing
+    auto collectTiming = [&](int index) {
+        if (!in_flight[index]) {
+            return;
+        }
+
+        CUDA_CHECK(cudaEventSynchronize(compute_stop[index]));
+
+        float elapsed;
+
+        CUDA_CHECK(cudaEventElapsedTime(
+            &elapsed,
+            copy_start[index],
+            copy_stop[index]
+        ));
+
+        copy_time += elapsed;
+
+        CUDA_CHECK(cudaEventElapsedTime(
+            &elapsed,
+            compute_start[index],
+            compute_stop[index]
+        ));
+
+        compute_time += elapsed;
+
+        in_flight[index] = false;
+    };
+
+    auto total_start = Clock::now();
+
+    // PRODUCER THREAD: Storage -> CPU memory
+    std::thread producer([&]() {
+        int write_index = 0;
+
+        while (true) {
+            // Wait for an available host buffer
+            {
+                std::unique_lock<std::mutex> lock(mtx);
+
+                cv.wait(lock, [&]() {
+                    return !ready[write_index];
+                });
+            }
+
+            auto read_start = Clock::now();
+
+            file.read(
+                reinterpret_cast<char*>(host_buffers[write_index]),
+                chunk_size
+            );
+
+            size_t bytes_read = file.gcount();
+
+            auto read_end = Clock::now();
+
+            read_time += std::chrono::duration<double, std::milli>(
+                read_end - read_start
+            ).count();
+
+            // Check for read errors or incomplete integers
+            bool failed = file.bad() ||
+                          (file.fail() && !file.eof()) ||
+                          bytes_read % sizeof(uint32_t) != 0;
+
+            if (failed || bytes_read == 0) {
+                {
+                    std::lock_guard<std::mutex> lock(mtx);
+                    finished = true;
+                    read_error = failed;
+                }
+
+                cv.notify_all();
+                break;
+            }
+
+            // Mark the host buffer as ready
+            {
+                std::lock_guard<std::mutex> lock(mtx);
+
+                bytes_in_buffer[write_index] = bytes_read;
+                ready[write_index] = true;
+            }
+
+            cv.notify_all();
+
+            write_index = (write_index + 1) % BUFFER_COUNT;
+        }
+    });
+
+    // CONSUMER THREAD: CPU -> GPU and computation
+    int read_index = 0;
+
+    while (true) {
+        size_t bytes_read;
+
+        // Wait for the next host buffer
+        {
+            std::unique_lock<std::mutex> lock(mtx);
+
+            cv.wait(lock, [&]() {
+                return ready[read_index] || finished;
+            });
+
+            if (!ready[read_index] && finished) {
+                break;
+            }
+
+            bytes_read = bytes_in_buffer[read_index];
+        }
+
+        // Make sure this GPU buffer is no longer in use
+        collectTiming(read_index);
+
+        // Asynchronous CPU -> GPU transfer
+        CUDA_CHECK(cudaEventRecord(
+            copy_start[read_index],
+            streams[read_index]
+        ));
+
+        CUDA_CHECK(cudaMemcpyAsync(
+            device_buffers[read_index],
+            host_buffers[read_index],
+            bytes_read,
+            cudaMemcpyHostToDevice,
+            streams[read_index]
+        ));
+
+        CUDA_CHECK(cudaEventRecord(
+            copy_stop[read_index],
+            streams[read_index]
+        ));
+
+        // GPU computation
+        size_t n = bytes_read / sizeof(uint32_t);
+        int threads = 256;
+        int blocks = (n + threads - 1) / threads;
+
+        CUDA_CHECK(cudaEventRecord(
+            compute_start[read_index],
+            streams[read_index]
+        ));
+
+        compute<<<blocks, threads, 0, streams[read_index]>>>(
+            device_buffers[read_index],
+            n,
+            iterations
+        );
+
+        CUDA_CHECK(cudaGetLastError());
+
+        CUDA_CHECK(cudaEventRecord(
+            compute_stop[read_index],
+            streams[read_index]
+        ));
+
+        in_flight[read_index] = true;
+
+        // Only wait for the copy, not the computation
+        CUDA_CHECK(cudaEventSynchronize(
+            copy_stop[read_index]
+        ));
+
+        // Release the host buffer for the producer
+        {
+            std::lock_guard<std::mutex> lock(mtx);
+            ready[read_index] = false;
+        }
+
+        cv.notify_all();
+
+        total_bytes += bytes_read;
+
+        // Switch to the next buffer and stream
+        read_index = (read_index + 1) % BUFFER_COUNT;
+    }
+
+    producer.join();
+
+    // Wait for all remaining GPU operations
+    for (int i = 0; i < BUFFER_COUNT; i++) {
+        collectTiming(i);
+    }
+
+    auto total_end = Clock::now();
+
+    double total_time = std::chrono::duration<double>(
+        total_end - total_start
+    ).count();
+
+    double throughput = total_bytes / total_time / 1e9;
+
+    // Print results
+    if (!read_error) {
+        std::cout << "Strategy: Pipeline\n";
+        std::cout << "Chunk size: " << chunk_size << " bytes\n";
+        std::cout << "Iterations: " << iterations << "\n";
+        std::cout << "Total bytes: " << total_bytes << "\n";
+        std::cout << "Read time: " << read_time << " ms\n";
+        std::cout << "Copy time: " << copy_time << " ms\n";
+        std::cout << "Compute time: " << compute_time << " ms\n";
+        std::cout << "Total time: " << total_time << " s\n";
+        std::cout << "Throughput: " << throughput << " GB/s\n";
+    } else {
+        std::cerr << "Dataset read error or incomplete integer\n";
+    }
+
+    // Cleanup
+    for (int i = 0; i < BUFFER_COUNT; i++) {
+        CUDA_CHECK(cudaEventDestroy(copy_start[i]));
+        CUDA_CHECK(cudaEventDestroy(copy_stop[i]));
+        CUDA_CHECK(cudaEventDestroy(compute_start[i]));
+        CUDA_CHECK(cudaEventDestroy(compute_stop[i]));
+
+        CUDA_CHECK(cudaStreamDestroy(streams[i]));
+
+        CUDA_CHECK(cudaFreeHost(host_buffers[i]));
+        CUDA_CHECK(cudaFree(device_buffers[i]));
+    }
+
+    return read_error ? 1 : 0;
+}

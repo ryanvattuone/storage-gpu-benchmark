@@ -1,4 +1,3 @@
-#include "../include/kernels.cuh"
 #include <iostream>
 #include <fstream>
 #include <chrono>
@@ -10,6 +9,8 @@
 #include <condition_variable>
 #include <vector>
 #include <cuda_runtime.h>
+#include "../include/kernels.cuh"
+#include "../include/verify.cuh"
 
 #define CUDA_CHECK(call)                                      \
     do {                                                      \
@@ -29,6 +30,8 @@ int main(int argc, char** argv) {
     int iterations = argc > 3 ? std::stoi(argv[3]) : 10;
     const int BUFFER_COUNT = argc > 4 ? std::stoi(argv[4]) : 2;
 
+    const bool verify = std::getenv("VERIFY") != nullptr;
+
     if (chunk_size == 0 || chunk_size % sizeof(uint32_t) != 0 ||
         iterations < 1 || BUFFER_COUNT < 1) {
         std::cerr << "Invalid chunk size, iterations, or buffer count\n";
@@ -43,8 +46,7 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    // Allocate configurable number of CPU buffers
-    // and one GPU buffer
+    // Allocate configurable CPU buffers and one GPU buffer
     std::vector<uint32_t*> host_buffers(BUFFER_COUNT);
     uint32_t* device_buffer;
 
@@ -74,6 +76,9 @@ int main(int argc, char** argv) {
     double copy_time = 0;
     double compute_time = 0;
     size_t total_bytes = 0;
+
+    // Preserve original input for optional verification
+    std::vector<uint32_t> original;
 
     auto total_start = Clock::now();
 
@@ -174,9 +179,20 @@ int main(int argc, char** argv) {
         CUDA_CHECK(cudaEventSynchronize(stop));
 
         float elapsed;
+
         CUDA_CHECK(cudaEventElapsedTime(&elapsed, start, stop));
 
         copy_time += elapsed;
+
+        // Preserve input before releasing the host buffer
+        if (verify) {
+            size_t count = bytes_read / sizeof(uint32_t);
+
+            original.assign(
+                host_buffers[read_index],
+                host_buffers[read_index] + count
+            );
+        }
 
         // Host buffer can be reused after copy finishes
         {
@@ -202,9 +218,21 @@ int main(int argc, char** argv) {
             CUDA_CHECK(cudaEventRecord(stop));
             CUDA_CHECK(cudaEventSynchronize(stop));
 
-            CUDA_CHECK(cudaEventElapsedTime(&elapsed, start, stop));
+            CUDA_CHECK(cudaEventElapsedTime(
+                &elapsed, start, stop
+            ));
 
             compute_time += elapsed;
+
+            // Optional correctness verification
+            if (verify) {
+                verifyResults(
+                    original.data(),
+                    device_buffer,
+                    n,
+                    iterations
+                );
+            }
         }
 
         total_bytes += bytes_read;
@@ -236,6 +264,10 @@ int main(int argc, char** argv) {
         std::cout << "Compute time: " << compute_time << " ms\n";
         std::cout << "Total time: " << total_time << " s\n";
         std::cout << "Throughput: " << throughput << " GB/s\n";
+
+        if (verify) {
+            std::cout << "Verification: PASSED\n";
+        }
     } else {
         std::cerr << "Dataset read error or incomplete integer\n";
     }

@@ -1,4 +1,3 @@
-#include "../include/kernels.cuh"
 #include <iostream>
 #include <fstream>
 #include <chrono>
@@ -10,6 +9,8 @@
 #include <condition_variable>
 #include <vector>
 #include <cuda_runtime.h>
+#include "../include/kernels.cuh"
+#include "../include/verify.cuh"
 
 #define CUDA_CHECK(call)                                      \
     do {                                                      \
@@ -29,6 +30,8 @@ int main(int argc, char** argv) {
     int iterations = argc > 3 ? std::stoi(argv[3]) : 10;
     const int BUFFER_COUNT = argc > 4 ? std::stoi(argv[4]) : 2;
 
+    const bool verify = std::getenv("VERIFY") != nullptr;
+
     if (chunk_size == 0 || chunk_size % sizeof(uint32_t) != 0 ||
         iterations < 1 || BUFFER_COUNT < 1) {
         std::cerr << "Invalid chunk size, iterations, or buffer count\n";
@@ -43,14 +46,14 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    // Allocate configurable CPU and GPU buffers
+    // Allocate CPU and GPU buffers
     std::vector<uint32_t*> host_buffers(BUFFER_COUNT);
     std::vector<uint32_t*> device_buffers(BUFFER_COUNT);
 
-    // Independent CUDA streams
+    // Create CUDA streams
     std::vector<cudaStream_t> streams(BUFFER_COUNT);
 
-    // Timing events for each stream
+    // CUDA timing events for each stream
     std::vector<cudaEvent_t> copy_start(BUFFER_COUNT);
     std::vector<cudaEvent_t> copy_stop(BUFFER_COUNT);
     std::vector<cudaEvent_t> compute_start(BUFFER_COUNT);
@@ -60,9 +63,7 @@ int main(int argc, char** argv) {
         CUDA_CHECK(cudaMallocHost(&host_buffers[i], chunk_size));
         CUDA_CHECK(cudaMalloc(&device_buffers[i], chunk_size));
 
-        CUDA_CHECK(cudaStreamCreateWithFlags(
-            &streams[i], cudaStreamNonBlocking
-        ));
+        CUDA_CHECK(cudaStreamCreate(&streams[i]));
 
         CUDA_CHECK(cudaEventCreate(&copy_start[i]));
         CUDA_CHECK(cudaEventCreate(&copy_stop[i]));
@@ -70,10 +71,15 @@ int main(int argc, char** argv) {
         CUDA_CHECK(cudaEventCreate(&compute_stop[i]));
     }
 
-    // Track buffer states
+    // Host buffer state
     std::vector<int> ready(BUFFER_COUNT, 0);
-    std::vector<int> in_flight(BUFFER_COUNT, 0);
     std::vector<size_t> bytes_in_buffer(BUFFER_COUNT, 0);
+
+    // GPU buffer state
+    std::vector<int> in_flight(BUFFER_COUNT, 0);
+
+    // Preserve original input for each GPU buffer
+    std::vector<std::vector<uint32_t>> original(BUFFER_COUNT);
 
     bool finished = false;
     bool read_error = false;
@@ -82,18 +88,18 @@ int main(int argc, char** argv) {
     std::mutex mtx;
     std::condition_variable cv;
 
-    // Performance measurements
     double read_time = 0;
     double copy_time = 0;
     double compute_time = 0;
     size_t total_bytes = 0;
 
-    // Wait for a previous GPU operation and collect timing
+    // Collect completed GPU operations before reusing a buffer
     auto collectTiming = [&](int index) {
         if (!in_flight[index]) {
             return;
         }
 
+        // Wait for computation to finish
         CUDA_CHECK(cudaEventSynchronize(compute_stop[index]));
 
         float elapsed;
@@ -114,17 +120,27 @@ int main(int argc, char** argv) {
 
         compute_time += elapsed;
 
+        // Verify GPU output before overwriting the device buffer
+        if (verify) {
+            verifyResults(
+                original[index].data(),
+                device_buffers[index],
+                original[index].size(),
+                iterations
+            );
+        }
+
         in_flight[index] = false;
     };
 
     auto total_start = Clock::now();
 
-    // PRODUCER THREAD: Storage -> CPU memory
+    // PRODUCER THREAD: Read upcoming chunks
     std::thread producer([&]() {
         int write_index = 0;
 
         while (true) {
-            // Wait for an available host buffer
+            // Wait until a host buffer is available
             {
                 std::unique_lock<std::mutex> lock(mtx);
 
@@ -133,6 +149,7 @@ int main(int argc, char** argv) {
                 });
             }
 
+            // Storage -> CPU memory
             auto read_start = Clock::now();
 
             file.read(
@@ -148,7 +165,7 @@ int main(int argc, char** argv) {
                 read_end - read_start
             ).count();
 
-            // Check for read errors or incomplete integers
+            // Check for errors or incomplete integers
             bool failed = file.bad() ||
                           (file.fail() && !file.eof()) ||
                           bytes_read % sizeof(uint32_t) != 0;
@@ -156,6 +173,7 @@ int main(int argc, char** argv) {
             if (failed || bytes_read == 0) {
                 {
                     std::lock_guard<std::mutex> lock(mtx);
+
                     finished = true;
                     read_error = failed;
                 }
@@ -174,12 +192,12 @@ int main(int argc, char** argv) {
 
             cv.notify_all();
 
-            // Move to the next buffer
+            // Move to the next host buffer
             write_index = (write_index + 1) % BUFFER_COUNT;
         }
     });
 
-    // CONSUMER THREAD: CPU -> GPU and computation
+    // CONSUMER: Main thread handles GPU operations
     int read_index = 0;
 
     while (true) {
@@ -200,10 +218,20 @@ int main(int argc, char** argv) {
             bytes_read = bytes_in_buffer[read_index];
         }
 
-        // Make sure this GPU buffer is no longer in use
+        // Finish previous GPU operations using this buffer
         collectTiming(read_index);
 
-        // Asynchronous CPU -> GPU transfer
+        size_t n = bytes_read / sizeof(uint32_t);
+
+        // Save the original input before the host buffer is reused
+        if (verify) {
+            original[read_index].assign(
+                host_buffers[read_index],
+                host_buffers[read_index] + n
+            );
+        }
+
+        // Stage 2: Asynchronous CPU -> GPU transfer
         CUDA_CHECK(cudaEventRecord(
             copy_start[read_index],
             streams[read_index]
@@ -222,8 +250,7 @@ int main(int argc, char** argv) {
             streams[read_index]
         ));
 
-        // GPU computation
-        size_t n = bytes_read / sizeof(uint32_t);
+        // Stage 3: Asynchronous GPU computation
         int threads = 256;
         int blocks = (n + threads - 1) / threads;
 
@@ -247,14 +274,13 @@ int main(int argc, char** argv) {
 
         in_flight[read_index] = true;
 
-        // Only wait for the copy, not the computation
-        CUDA_CHECK(cudaEventSynchronize(
-            copy_stop[read_index]
-        ));
+        // Wait only for the copy, not the computation
+        CUDA_CHECK(cudaEventSynchronize(copy_stop[read_index]));
 
-        // Release the host buffer for the producer
+        // The producer can now reuse this host buffer
         {
             std::lock_guard<std::mutex> lock(mtx);
+
             ready[read_index] = false;
         }
 
@@ -262,14 +288,14 @@ int main(int argc, char** argv) {
 
         total_bytes += bytes_read;
 
-        // Switch to the next buffer and stream
+        // Move to the next buffer and CUDA stream
         read_index = (read_index + 1) % BUFFER_COUNT;
     }
 
-    // Wait for the producer to finish
+    // Wait for the producer thread
     producer.join();
 
-    // Wait for all remaining GPU operations
+    // Finish and verify all remaining GPU operations
     for (int i = 0; i < BUFFER_COUNT; i++) {
         collectTiming(i);
     }
@@ -294,21 +320,25 @@ int main(int argc, char** argv) {
         std::cout << "Compute time: " << compute_time << " ms\n";
         std::cout << "Total time: " << total_time << " s\n";
         std::cout << "Throughput: " << throughput << " GB/s\n";
+
+        if (verify) {
+            std::cout << "Verification: PASSED\n";
+        }
     } else {
         std::cerr << "Dataset read error or incomplete integer\n";
     }
 
     // Cleanup
     for (int i = 0; i < BUFFER_COUNT; i++) {
+        CUDA_CHECK(cudaFreeHost(host_buffers[i]));
+        CUDA_CHECK(cudaFree(device_buffers[i]));
+
         CUDA_CHECK(cudaEventDestroy(copy_start[i]));
         CUDA_CHECK(cudaEventDestroy(copy_stop[i]));
         CUDA_CHECK(cudaEventDestroy(compute_start[i]));
         CUDA_CHECK(cudaEventDestroy(compute_stop[i]));
 
         CUDA_CHECK(cudaStreamDestroy(streams[i]));
-
-        CUDA_CHECK(cudaFreeHost(host_buffers[i]));
-        CUDA_CHECK(cudaFree(device_buffers[i]));
     }
 
     return read_error ? 1 : 0;

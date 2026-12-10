@@ -1,4 +1,4 @@
-
+#include "../include/kernels.cuh"
 #include <iostream>
 #include <fstream>
 #include <chrono>
@@ -8,6 +8,7 @@
 #include <thread>
 #include <mutex>
 #include <condition_variable>
+#include <vector>
 #include <cuda_runtime.h>
 
 #define CUDA_CHECK(call)                                      \
@@ -19,21 +20,6 @@
         }                                                     \
     } while (0)
 
-// GPU computation (same as sequential and prefetch)
-__global__ void compute(uint32_t* data, size_t n, int iterations) {
-    size_t i = blockIdx.x * blockDim.x + threadIdx.x;
-
-    if (i < n) {
-        uint32_t x = data[i];
-
-        for (int j = 0; j < iterations; j++) {
-            x = x * 1664525u + 1013904223u;
-        }
-
-        data[i] = x;
-    }
-}
-
 int main(int argc, char** argv) {
     using Clock = std::chrono::steady_clock;
 
@@ -41,10 +27,11 @@ int main(int argc, char** argv) {
     const char* filename = argc > 1 ? argv[1] : "data/dataset.bin";
     size_t chunk_size = argc > 2 ? std::stoull(argv[2]) : 1048576;
     int iterations = argc > 3 ? std::stoi(argv[3]) : 10;
+    const int BUFFER_COUNT = argc > 4 ? std::stoi(argv[4]) : 2;
 
     if (chunk_size == 0 || chunk_size % sizeof(uint32_t) != 0 ||
-        iterations < 1) {
-        std::cerr << "Invalid chunk size or iterations\n";
+        iterations < 1 || BUFFER_COUNT < 1) {
+        std::cerr << "Invalid chunk size, iterations, or buffer count\n";
         return 1;
     }
 
@@ -56,20 +43,18 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    const int BUFFER_COUNT = 2;
-
-    // Allocate CPU and GPU buffers
-    uint32_t* host_buffers[BUFFER_COUNT];
-    uint32_t* device_buffers[BUFFER_COUNT];
+    // Allocate configurable CPU and GPU buffers
+    std::vector<uint32_t*> host_buffers(BUFFER_COUNT);
+    std::vector<uint32_t*> device_buffers(BUFFER_COUNT);
 
     // Independent CUDA streams
-    cudaStream_t streams[BUFFER_COUNT];
+    std::vector<cudaStream_t> streams(BUFFER_COUNT);
 
     // Timing events for each stream
-    cudaEvent_t copy_start[BUFFER_COUNT];
-    cudaEvent_t copy_stop[BUFFER_COUNT];
-    cudaEvent_t compute_start[BUFFER_COUNT];
-    cudaEvent_t compute_stop[BUFFER_COUNT];
+    std::vector<cudaEvent_t> copy_start(BUFFER_COUNT);
+    std::vector<cudaEvent_t> copy_stop(BUFFER_COUNT);
+    std::vector<cudaEvent_t> compute_start(BUFFER_COUNT);
+    std::vector<cudaEvent_t> compute_stop(BUFFER_COUNT);
 
     for (int i = 0; i < BUFFER_COUNT; i++) {
         CUDA_CHECK(cudaMallocHost(&host_buffers[i], chunk_size));
@@ -86,13 +71,14 @@ int main(int argc, char** argv) {
     }
 
     // Track buffer states
-    bool ready[BUFFER_COUNT] = {};
-    bool in_flight[BUFFER_COUNT] = {};
-    size_t bytes_in_buffer[BUFFER_COUNT] = {};
+    std::vector<int> ready(BUFFER_COUNT, 0);
+    std::vector<int> in_flight(BUFFER_COUNT, 0);
+    std::vector<size_t> bytes_in_buffer(BUFFER_COUNT, 0);
 
     bool finished = false;
     bool read_error = false;
 
+    // Thread synchronization
     std::mutex mtx;
     std::condition_variable cv;
 
@@ -102,7 +88,7 @@ int main(int argc, char** argv) {
     double compute_time = 0;
     size_t total_bytes = 0;
 
-    // Wait for a previous GPU operation and collect its timing
+    // Wait for a previous GPU operation and collect timing
     auto collectTiming = [&](int index) {
         if (!in_flight[index]) {
             return;
@@ -188,6 +174,7 @@ int main(int argc, char** argv) {
 
             cv.notify_all();
 
+            // Move to the next buffer
             write_index = (write_index + 1) % BUFFER_COUNT;
         }
     });
@@ -279,6 +266,7 @@ int main(int argc, char** argv) {
         read_index = (read_index + 1) % BUFFER_COUNT;
     }
 
+    // Wait for the producer to finish
     producer.join();
 
     // Wait for all remaining GPU operations
@@ -299,6 +287,7 @@ int main(int argc, char** argv) {
         std::cout << "Strategy: Pipeline\n";
         std::cout << "Chunk size: " << chunk_size << " bytes\n";
         std::cout << "Iterations: " << iterations << "\n";
+        std::cout << "Buffer count: " << BUFFER_COUNT << "\n";
         std::cout << "Total bytes: " << total_bytes << "\n";
         std::cout << "Read time: " << read_time << " ms\n";
         std::cout << "Copy time: " << copy_time << " ms\n";

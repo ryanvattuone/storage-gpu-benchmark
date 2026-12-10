@@ -1,4 +1,4 @@
-
+#include "../include/kernels.cuh"
 #include <iostream>
 #include <fstream>
 #include <chrono>
@@ -8,6 +8,7 @@
 #include <thread>
 #include <mutex>
 #include <condition_variable>
+#include <vector>
 #include <cuda_runtime.h>
 
 #define CUDA_CHECK(call)                                      \
@@ -19,21 +20,6 @@
         }                                                     \
     } while (0)
 
-// GPU computation (same as sequential)
-__global__ void compute(uint32_t* data, size_t n, int iterations) {
-    size_t i = blockIdx.x * blockDim.x + threadIdx.x;
-
-    if (i < n) {
-        uint32_t x = data[i];
-
-        for (int j = 0; j < iterations; j++) {
-            x = x * 1664525u + 1013904223u;
-        }
-
-        data[i] = x;
-    }
-}
-
 int main(int argc, char** argv) {
     using Clock = std::chrono::steady_clock;
 
@@ -41,10 +27,11 @@ int main(int argc, char** argv) {
     const char* filename = argc > 1 ? argv[1] : "data/dataset.bin";
     size_t chunk_size = argc > 2 ? std::stoull(argv[2]) : 1048576;
     int iterations = argc > 3 ? std::stoi(argv[3]) : 10;
+    const int BUFFER_COUNT = argc > 4 ? std::stoi(argv[4]) : 2;
 
     if (chunk_size == 0 || chunk_size % sizeof(uint32_t) != 0 ||
-        iterations < 1) {
-        std::cerr << "Invalid chunk size or iterations\n";
+        iterations < 1 || BUFFER_COUNT < 1) {
+        std::cerr << "Invalid chunk size, iterations, or buffer count\n";
         return 1;
     }
 
@@ -56,10 +43,9 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    // Allocate two CPU buffers and one GPU buffer
-    const int BUFFER_COUNT = 2;
-
-    uint32_t* host_buffers[BUFFER_COUNT];
+    // Allocate configurable number of CPU buffers
+    // and one GPU buffer
+    std::vector<uint32_t*> host_buffers(BUFFER_COUNT);
     uint32_t* device_buffer;
 
     for (int i = 0; i < BUFFER_COUNT; i++) {
@@ -69,8 +55,8 @@ int main(int argc, char** argv) {
     CUDA_CHECK(cudaMalloc(&device_buffer, chunk_size));
 
     // Track each buffer's state
-    bool ready[BUFFER_COUNT] = {};
-    size_t bytes_in_buffer[BUFFER_COUNT] = {};
+    std::vector<int> ready(BUFFER_COUNT, 0);
+    std::vector<size_t> bytes_in_buffer(BUFFER_COUNT, 0);
 
     bool finished = false;
     bool read_error = false;
@@ -147,7 +133,7 @@ int main(int argc, char** argv) {
 
             cv.notify_all();
 
-            // Alternate between the two buffers
+            // Move to the next buffer
             write_index = (write_index + 1) % BUFFER_COUNT;
         }
     });
@@ -166,7 +152,7 @@ int main(int argc, char** argv) {
                 return ready[read_index] || finished;
             });
 
-            // Stop once all available chunks have been processed
+            // Stop once all available chunks are processed
             if (!ready[read_index] && finished) {
                 break;
             }
@@ -192,7 +178,7 @@ int main(int argc, char** argv) {
 
         copy_time += elapsed;
 
-        // Host buffer can be reused after the copy finishes
+        // Host buffer can be reused after copy finishes
         {
             std::lock_guard<std::mutex> lock(mtx);
             ready[read_index] = false;
@@ -243,6 +229,7 @@ int main(int argc, char** argv) {
         std::cout << "Strategy: Prefetch\n";
         std::cout << "Chunk size: " << chunk_size << " bytes\n";
         std::cout << "Iterations: " << iterations << "\n";
+        std::cout << "Buffer count: " << BUFFER_COUNT << "\n";
         std::cout << "Total bytes: " << total_bytes << "\n";
         std::cout << "Read time: " << read_time << " ms\n";
         std::cout << "Copy time: " << copy_time << " ms\n";

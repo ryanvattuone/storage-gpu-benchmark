@@ -1,0 +1,240 @@
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 1
+Total bytes: 1073741824
+Read time: 164.025 ms
+Copy time: 110.788 ms
+Compute time: 18.3118 ms
+Total time: 0.327255 s
+Throughput: 3.28105 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 1
+Total bytes: 1073741824
+Read time: 150.482 ms
+Copy time: 98.1217 ms
+Compute time: 19.7371 ms
+Total time: 0.304719 s
+Throughput: 3.52371 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 1
+Total bytes: 1073741824
+Read time: 151.735 ms
+Copy time: 107.129 ms
+Compute time: 17.3198 ms
+Total time: 0.307032 s
+Throughput: 3.49716 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 1
+Total bytes: 1073741824
+Read time: 152.264 ms
+Copy time: 95.0145 ms
+Compute time: 18.9071 ms
+Total time: 0.301575 s
+Throughput: 3.56045 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 1
+Total bytes: 1073741824
+Read time: 158.729 ms
+Copy time: 105.578 ms
+Compute time: 17.2183 ms
+Total time: 0.315772 s
+Throughput: 3.40037 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 1
+Total bytes: 1073741824
+Read time: 147.253 ms
+Copy time: 95.8577 ms
+Compute time: 20.1412 ms
+Total time: 0.295397 s
+Throughput: 3.63491 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 157.987 ms
+Copy time: 106.936 ms
+Compute time: 11.9781 ms
+Total time: 0.173666 s
+Throughput: 6.1828 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 151.086 ms
+Copy time: 96.1677 ms
+Compute time: 18.8802 ms
+Total time: 0.172322 s
+Throughput: 6.231 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 154.479 ms
+Copy time: 110.509 ms
+Compute time: 14.6468 ms
+Total time: 0.16967 s
+Throughput: 6.32842 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 143.604 ms
+Copy time: 96.1343 ms
+Compute time: 21.8665 ms
+Total time: 0.153575 s
+Throughput: 6.99165 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 153.814 ms
+Copy time: 112.261 ms
+Compute time: 13.4347 ms
+Total time: 0.181485 s
+Throughput: 5.91641 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 166.328 ms
+Copy time: 96.5636 ms
+Compute time: 17.3597 ms
+Total time: 0.178118 s
+Throughput: 6.02828 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 4
+Total bytes: 1073741824
+Read time: 151.129 ms
+Copy time: 110.742 ms
+Compute time: 12.5766 ms
+Total time: 0.1563 s
+Throughput: 6.86976 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 4
+Total bytes: 1073741824
+Read time: 149.77 ms
+Copy time: 98.9926 ms
+Compute time: 18.6445 ms
+Total time: 0.158273 s
+Throughput: 6.78413 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 4
+Total bytes: 1073741824
+Read time: 154.182 ms
+Copy time: 110.912 ms
+Compute time: 13.2565 ms
+Total time: 0.159285 s
+Throughput: 6.74103 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 4
+Total bytes: 1073741824
+Read time: 146.135 ms
+Copy time: 96.6697 ms
+Compute time: 21.4196 ms
+Total time: 0.15613 s
+Throughput: 6.87725 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 4
+Total bytes: 1073741824
+Read time: 154.471 ms
+Copy time: 197.114 ms
+Compute time: 12.5501 ms
+Total time: 0.251631 s
+Throughput: 4.26713 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 4
+Total bytes: 1073741824
+Read time: 159.107 ms
+Copy time: 138.63 ms
+Compute time: 18.4909 ms
+Total time: 0.197556 s
+Throughput: 5.43513 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 8
+Total bytes: 1073741824
+Read time: 155.306 ms
+Copy time: 113.532 ms
+Compute time: 14.5137 ms
+Total time: 0.165465 s
+Throughput: 6.48924 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 8
+Total bytes: 1073741824
+Read time: 155.302 ms
+Copy time: 95.9899 ms
+Compute time: 17.5201 ms
+Total time: 0.163579 s
+Throughput: 6.56404 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 8
+Total bytes: 1073741824
+Read time: 147.99 ms
+Copy time: 110.777 ms
+Compute time: 13.722 ms
+Total time: 0.151556 s
+Throughput: 7.0848 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 8
+Total bytes: 1073741824
+Read time: 143.754 ms
+Copy time: 98.389 ms
+Compute time: 17.9412 ms
+Total time: 0.150932 s
+Throughput: 7.11407 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 8
+Total bytes: 1073741824
+Read time: 157.743 ms
+Copy time: 109.203 ms
+Compute time: 13.1331 ms
+Total time: 0.162752 s
+Throughput: 6.59741 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 8
+Total bytes: 1073741824
+Read time: 160.25 ms
+Copy time: 99.5762 ms
+Compute time: 18.0692 ms
+Total time: 0.167053 s
+Throughput: 6.42755 GB/s

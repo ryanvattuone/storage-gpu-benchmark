@@ -1,0 +1,1305 @@
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 139.526 ms
+Copy time: 1158.74 ms
+Compute time: 610.315 ms
+Total time: 2.8534 s
+Throughput: 0.376302 GB/s
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 273.437 ms
+Copy time: 1108.53 ms
+Compute time: 633.697 ms
+Total time: 2.86222 s
+Throughput: 0.375143 GB/s
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 165.896 ms
+Copy time: 755.354 ms
+Compute time: 782.589 ms
+Total time: 1.81805 s
+Throughput: 0.590602 GB/s
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 135.904 ms
+Copy time: 1198.36 ms
+Compute time: 680.892 ms
+Total time: 2.96783 s
+Throughput: 0.361794 GB/s
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 185.811 ms
+Copy time: 1175.42 ms
+Compute time: 727.108 ms
+Total time: 3.04231 s
+Throughput: 0.352937 GB/s
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 165.044 ms
+Copy time: 781.995 ms
+Compute time: 628.971 ms
+Total time: 1.50131 s
+Throughput: 0.715203 GB/s
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 144.894 ms
+Copy time: 1207.37 ms
+Compute time: 683.744 ms
+Total time: 2.99953 s
+Throughput: 0.35797 GB/s
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 219.172 ms
+Copy time: 1132.49 ms
+Compute time: 673.465 ms
+Total time: 2.98289 s
+Throughput: 0.359967 GB/s
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 181.075 ms
+Copy time: 697.77 ms
+Compute time: 564.6 ms
+Total time: 1.51148 s
+Throughput: 0.710391 GB/s
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 142.21 ms
+Copy time: 1174.49 ms
+Compute time: 653.253 ms
+Total time: 2.91125 s
+Throughput: 0.368825 GB/s
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 184.527 ms
+Copy time: 1078.39 ms
+Compute time: 605.879 ms
+Total time: 2.78778 s
+Throughput: 0.385161 GB/s
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 177.484 ms
+Copy time: 724.234 ms
+Compute time: 593.73 ms
+Total time: 1.54712 s
+Throughput: 0.694024 GB/s
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 131.543 ms
+Copy time: 1110.99 ms
+Compute time: 584.778 ms
+Total time: 2.75399 s
+Throughput: 0.389886 GB/s
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 265.157 ms
+Copy time: 1171.67 ms
+Compute time: 655.131 ms
+Total time: 3.05628 s
+Throughput: 0.351323 GB/s
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 165.204 ms
+Copy time: 708.019 ms
+Compute time: 556.676 ms
+Total time: 1.5082 s
+Throughput: 0.711938 GB/s
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 134.454 ms
+Copy time: 1182.31 ms
+Compute time: 663.529 ms
+Total time: 2.94908 s
+Throughput: 0.364094 GB/s
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 253.068 ms
+Copy time: 1178.47 ms
+Compute time: 647.144 ms
+Total time: 3.10938 s
+Throughput: 0.345324 GB/s
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 236.966 ms
+Copy time: 711.491 ms
+Compute time: 563.049 ms
+Total time: 1.98217 s
+Throughput: 0.541701 GB/s
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 135.307 ms
+Copy time: 1239.23 ms
+Compute time: 671.74 ms
+Total time: 3.12195 s
+Throughput: 0.343933 GB/s
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 229.171 ms
+Copy time: 1178.88 ms
+Compute time: 678.096 ms
+Total time: 3.13257 s
+Throughput: 0.342767 GB/s
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 179.242 ms
+Copy time: 788.557 ms
+Compute time: 703.813 ms
+Total time: 1.72345 s
+Throughput: 0.62302 GB/s
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 135.114 ms
+Copy time: 1119.11 ms
+Compute time: 638.499 ms
+Total time: 2.81872 s
+Throughput: 0.380932 GB/s
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 198.03 ms
+Copy time: 1141.63 ms
+Compute time: 669.234 ms
+Total time: 2.99797 s
+Throughput: 0.358157 GB/s
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 194.856 ms
+Copy time: 702.597 ms
+Compute time: 614.279 ms
+Total time: 1.53069 s
+Throughput: 0.701477 GB/s
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 134.236 ms
+Copy time: 1100.06 ms
+Compute time: 635.99 ms
+Total time: 2.77058 s
+Throughput: 0.387551 GB/s
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 189.604 ms
+Copy time: 1105.17 ms
+Compute time: 654.797 ms
+Total time: 2.89152 s
+Throughput: 0.371341 GB/s
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 190.999 ms
+Copy time: 705.324 ms
+Compute time: 601.379 ms
+Total time: 1.50315 s
+Throughput: 0.71433 GB/s
+Strategy: Sequential
+Chunk size: 1048576 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 127.204 ms
+Copy time: 237.004 ms
+Compute time: 43.2873 ms
+Total time: 0.500769 s
+Throughput: 2.14419 GB/s
+Strategy: Prefetch
+Chunk size: 1048576 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 149.965 ms
+Copy time: 151.577 ms
+Compute time: 35.9774 ms
+Total time: 0.289284 s
+Throughput: 3.71172 GB/s
+Strategy: Pipeline
+Chunk size: 1048576 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 130.993 ms
+Copy time: 112.48 ms
+Compute time: 37.5457 ms
+Total time: 0.219408 s
+Throughput: 4.89382 GB/s
+Strategy: Sequential
+Chunk size: 1048576 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 124.779 ms
+Copy time: 172.77 ms
+Compute time: 41.3043 ms
+Total time: 0.446069 s
+Throughput: 2.40712 GB/s
+Strategy: Prefetch
+Chunk size: 1048576 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 141.97 ms
+Copy time: 149.781 ms
+Compute time: 37.4356 ms
+Total time: 0.274711 s
+Throughput: 3.90862 GB/s
+Strategy: Pipeline
+Chunk size: 1048576 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 139.461 ms
+Copy time: 207.489 ms
+Compute time: 68.2716 ms
+Total time: 0.284279 s
+Throughput: 3.77707 GB/s
+Strategy: Sequential
+Chunk size: 1048576 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 122.896 ms
+Copy time: 175.438 ms
+Compute time: 47.1027 ms
+Total time: 0.434465 s
+Throughput: 2.47141 GB/s
+Strategy: Prefetch
+Chunk size: 1048576 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 132.776 ms
+Copy time: 160.925 ms
+Compute time: 48.7764 ms
+Total time: 0.304176 s
+Throughput: 3.53 GB/s
+Strategy: Pipeline
+Chunk size: 1048576 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 127.95 ms
+Copy time: 136.942 ms
+Compute time: 63.9824 ms
+Total time: 0.210731 s
+Throughput: 5.09533 GB/s
+Strategy: Sequential
+Chunk size: 1048576 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 122.657 ms
+Copy time: 160.956 ms
+Compute time: 42.0579 ms
+Total time: 0.407833 s
+Throughput: 2.6328 GB/s
+Strategy: Prefetch
+Chunk size: 1048576 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 136.347 ms
+Copy time: 154.28 ms
+Compute time: 43.5051 ms
+Total time: 0.300854 s
+Throughput: 3.56898 GB/s
+Strategy: Pipeline
+Chunk size: 1048576 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 130.932 ms
+Copy time: 115.033 ms
+Compute time: 40.7985 ms
+Total time: 0.21273 s
+Throughput: 5.04745 GB/s
+Strategy: Sequential
+Chunk size: 1048576 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 115.978 ms
+Copy time: 169.603 ms
+Compute time: 39.4002 ms
+Total time: 0.427054 s
+Throughput: 2.5143 GB/s
+Strategy: Prefetch
+Chunk size: 1048576 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 166.412 ms
+Copy time: 256.523 ms
+Compute time: 43.7991 ms
+Total time: 0.423993 s
+Throughput: 2.53245 GB/s
+Strategy: Pipeline
+Chunk size: 1048576 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 136.217 ms
+Copy time: 200.75 ms
+Compute time: 46.4912 ms
+Total time: 0.293674 s
+Throughput: 3.65624 GB/s
+Strategy: Sequential
+Chunk size: 1048576 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 118.08 ms
+Copy time: 233.201 ms
+Compute time: 46.0193 ms
+Total time: 0.499679 s
+Throughput: 2.14886 GB/s
+Strategy: Prefetch
+Chunk size: 1048576 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 165.232 ms
+Copy time: 156.917 ms
+Compute time: 43.0712 ms
+Total time: 0.314338 s
+Throughput: 3.41589 GB/s
+Strategy: Pipeline
+Chunk size: 1048576 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 134.686 ms
+Copy time: 115.201 ms
+Compute time: 37.3197 ms
+Total time: 0.226768 s
+Throughput: 4.73499 GB/s
+Strategy: Sequential
+Chunk size: 1048576 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 111.808 ms
+Copy time: 158.519 ms
+Compute time: 64.802 ms
+Total time: 0.421568 s
+Throughput: 2.54702 GB/s
+Strategy: Prefetch
+Chunk size: 1048576 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 138.4 ms
+Copy time: 175.63 ms
+Compute time: 68.5664 ms
+Total time: 0.343022 s
+Throughput: 3.13024 GB/s
+Strategy: Pipeline
+Chunk size: 1048576 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 138.553 ms
+Copy time: 134.936 ms
+Compute time: 74.3483 ms
+Total time: 0.217921 s
+Throughput: 4.92721 GB/s
+Strategy: Sequential
+Chunk size: 1048576 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 132.417 ms
+Copy time: 221.394 ms
+Compute time: 61.979 ms
+Total time: 0.506328 s
+Throughput: 2.12065 GB/s
+Strategy: Prefetch
+Chunk size: 1048576 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 141.638 ms
+Copy time: 244.247 ms
+Compute time: 70.0794 ms
+Total time: 0.413444 s
+Throughput: 2.59707 GB/s
+Strategy: Pipeline
+Chunk size: 1048576 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 131.314 ms
+Copy time: 210.477 ms
+Compute time: 63.7748 ms
+Total time: 0.287296 s
+Throughput: 3.73741 GB/s
+Strategy: Sequential
+Chunk size: 1048576 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 123.753 ms
+Copy time: 155.183 ms
+Compute time: 55.3318 ms
+Total time: 0.410575 s
+Throughput: 2.61522 GB/s
+Strategy: Prefetch
+Chunk size: 1048576 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 131.788 ms
+Copy time: 239.912 ms
+Compute time: 63.301 ms
+Total time: 0.397657 s
+Throughput: 2.70017 GB/s
+Strategy: Pipeline
+Chunk size: 1048576 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 129.476 ms
+Copy time: 211.193 ms
+Compute time: 66.8069 ms
+Total time: 0.28133 s
+Throughput: 3.81666 GB/s
+Strategy: Sequential
+Chunk size: 4194304 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 157.453 ms
+Copy time: 204.074 ms
+Compute time: 63.2792 ms
+Total time: 0.488006 s
+Throughput: 2.20027 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 144.757 ms
+Copy time: 112.523 ms
+Compute time: 14.5384 ms
+Total time: 0.175218 s
+Throughput: 6.12805 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 142.315 ms
+Copy time: 96.6165 ms
+Compute time: 17.5582 ms
+Total time: 0.153688 s
+Throughput: 6.98651 GB/s
+Strategy: Sequential
+Chunk size: 4194304 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 140.192 ms
+Copy time: 110.988 ms
+Compute time: 12.7138 ms
+Total time: 0.296372 s
+Throughput: 3.62295 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 148.692 ms
+Copy time: 110.541 ms
+Compute time: 14.7075 ms
+Total time: 0.1745 s
+Throughput: 6.15323 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 141.223 ms
+Copy time: 98.8268 ms
+Compute time: 16.5741 ms
+Total time: 0.15526 s
+Throughput: 6.91575 GB/s
+Strategy: Sequential
+Chunk size: 4194304 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 133.706 ms
+Copy time: 111.117 ms
+Compute time: 12.118 ms
+Total time: 0.286686 s
+Throughput: 3.74536 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 157.692 ms
+Copy time: 115.206 ms
+Compute time: 13.2377 ms
+Total time: 0.177784 s
+Throughput: 6.03957 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 148.052 ms
+Copy time: 96.0015 ms
+Compute time: 21.5568 ms
+Total time: 0.176555 s
+Throughput: 6.08163 GB/s
+Strategy: Sequential
+Chunk size: 4194304 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 144.465 ms
+Copy time: 109.046 ms
+Compute time: 13.4708 ms
+Total time: 0.305011 s
+Throughput: 3.52034 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 144.937 ms
+Copy time: 110.465 ms
+Compute time: 13.654 ms
+Total time: 0.161351 s
+Throughput: 6.65469 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 138.449 ms
+Copy time: 97.7653 ms
+Compute time: 17.7387 ms
+Total time: 0.157494 s
+Throughput: 6.81768 GB/s
+Strategy: Sequential
+Chunk size: 4194304 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 137.63 ms
+Copy time: 112.658 ms
+Compute time: 13.9171 ms
+Total time: 0.29539 s
+Throughput: 3.635 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 145.291 ms
+Copy time: 109.853 ms
+Compute time: 15.2438 ms
+Total time: 0.160317 s
+Throughput: 6.69761 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 146.027 ms
+Copy time: 98.6275 ms
+Compute time: 18.2011 ms
+Total time: 0.158931 s
+Throughput: 6.75604 GB/s
+Strategy: Sequential
+Chunk size: 4194304 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 139.382 ms
+Copy time: 108.195 ms
+Compute time: 12.1476 ms
+Total time: 0.288563 s
+Throughput: 3.721 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 145.52 ms
+Copy time: 110.072 ms
+Compute time: 14.7406 ms
+Total time: 0.164176 s
+Throughput: 6.54021 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 140.999 ms
+Copy time: 98.6224 ms
+Compute time: 18.5101 ms
+Total time: 0.151611 s
+Throughput: 7.08224 GB/s
+Strategy: Sequential
+Chunk size: 4194304 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 132.808 ms
+Copy time: 112.611 ms
+Compute time: 34.4817 ms
+Total time: 0.309487 s
+Throughput: 3.46942 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 149.419 ms
+Copy time: 113.024 ms
+Compute time: 41.7804 ms
+Total time: 0.195445 s
+Throughput: 5.49383 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 142.154 ms
+Copy time: 146.301 ms
+Compute time: 47.9212 ms
+Total time: 0.194919 s
+Throughput: 5.50867 GB/s
+Strategy: Sequential
+Chunk size: 4194304 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 158.81 ms
+Copy time: 202.655 ms
+Compute time: 35.708 ms
+Total time: 0.431328 s
+Throughput: 2.48938 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 169.663 ms
+Copy time: 205.636 ms
+Compute time: 42.8825 ms
+Total time: 0.294458 s
+Throughput: 3.6465 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 152.509 ms
+Copy time: 183.944 ms
+Compute time: 44.342 ms
+Total time: 0.217447 s
+Throughput: 4.93795 GB/s
+Strategy: Sequential
+Chunk size: 4194304 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 161.945 ms
+Copy time: 201.774 ms
+Compute time: 39.8571 ms
+Total time: 0.44202 s
+Throughput: 2.42917 GB/s
+Strategy: Prefetch
+Chunk size: 4194304 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 155.34 ms
+Copy time: 204.791 ms
+Compute time: 43.1382 ms
+Total time: 0.293276 s
+Throughput: 3.6612 GB/s
+Strategy: Pipeline
+Chunk size: 4194304 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 160.87 ms
+Copy time: 132.782 ms
+Compute time: 50.2452 ms
+Total time: 0.189788 s
+Throughput: 5.65759 GB/s
+Strategy: Sequential
+Chunk size: 16777216 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 160.904 ms
+Copy time: 95.8703 ms
+Compute time: 7.27098 ms
+Total time: 0.279681 s
+Throughput: 3.83916 GB/s
+Strategy: Prefetch
+Chunk size: 16777216 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 166.146 ms
+Copy time: 97.9456 ms
+Compute time: 7.83648 ms
+Total time: 0.171949 s
+Throughput: 6.24453 GB/s
+Strategy: Pipeline
+Chunk size: 16777216 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 167.39 ms
+Copy time: 90.4958 ms
+Compute time: 9.63146 ms
+Total time: 0.173988 s
+Throughput: 6.17134 GB/s
+Strategy: Sequential
+Chunk size: 16777216 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 167.197 ms
+Copy time: 97.7979 ms
+Compute time: 8.05629 ms
+Total time: 0.286554 s
+Throughput: 3.74708 GB/s
+Strategy: Prefetch
+Chunk size: 16777216 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 165.359 ms
+Copy time: 98.6873 ms
+Compute time: 7.50944 ms
+Total time: 0.170317 s
+Throughput: 6.30438 GB/s
+Strategy: Pipeline
+Chunk size: 16777216 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 167.375 ms
+Copy time: 91.3745 ms
+Compute time: 10.9566 ms
+Total time: 0.179873 s
+Throughput: 5.96945 GB/s
+Strategy: Sequential
+Chunk size: 16777216 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 171.299 ms
+Copy time: 94.8716 ms
+Compute time: 6.83344 ms
+Total time: 0.284746 s
+Throughput: 3.77088 GB/s
+Strategy: Prefetch
+Chunk size: 16777216 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 160.706 ms
+Copy time: 95.4437 ms
+Compute time: 6.78186 ms
+Total time: 0.166005 s
+Throughput: 6.46813 GB/s
+Strategy: Pipeline
+Chunk size: 16777216 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 154.253 ms
+Copy time: 91.0392 ms
+Compute time: 8.4407 ms
+Total time: 0.160588 s
+Throughput: 6.6863 GB/s
+Strategy: Sequential
+Chunk size: 16777216 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 171.947 ms
+Copy time: 99.6119 ms
+Compute time: 9.28957 ms
+Total time: 0.295635 s
+Throughput: 3.63199 GB/s
+Strategy: Prefetch
+Chunk size: 16777216 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 166.002 ms
+Copy time: 96.0393 ms
+Compute time: 7.91987 ms
+Total time: 0.17153 s
+Throughput: 6.25978 GB/s
+Strategy: Pipeline
+Chunk size: 16777216 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 159.8 ms
+Copy time: 90.6538 ms
+Compute time: 9.94576 ms
+Total time: 0.165529 s
+Throughput: 6.48674 GB/s
+Strategy: Sequential
+Chunk size: 16777216 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 160.546 ms
+Copy time: 96.0515 ms
+Compute time: 8.96854 ms
+Total time: 0.27712 s
+Throughput: 3.87465 GB/s
+Strategy: Prefetch
+Chunk size: 16777216 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 150.798 ms
+Copy time: 98.623 ms
+Compute time: 9.61165 ms
+Total time: 0.161783 s
+Throughput: 6.63693 GB/s
+Strategy: Pipeline
+Chunk size: 16777216 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 158.824 ms
+Copy time: 91.3716 ms
+Compute time: 10.0383 ms
+Total time: 0.164007 s
+Throughput: 6.54692 GB/s
+Strategy: Sequential
+Chunk size: 16777216 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 146.289 ms
+Copy time: 101.911 ms
+Compute time: 9.08493 ms
+Total time: 0.273709 s
+Throughput: 3.92293 GB/s
+Strategy: Prefetch
+Chunk size: 16777216 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 160.857 ms
+Copy time: 96.5974 ms
+Compute time: 7.58733 ms
+Total time: 0.167965 s
+Throughput: 6.39266 GB/s
+Strategy: Pipeline
+Chunk size: 16777216 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 164.519 ms
+Copy time: 90.6054 ms
+Compute time: 9.11027 ms
+Total time: 0.169668 s
+Throughput: 6.32849 GB/s
+Strategy: Sequential
+Chunk size: 16777216 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 155.232 ms
+Copy time: 100.078 ms
+Compute time: 29.905 ms
+Total time: 0.298643 s
+Throughput: 3.59541 GB/s
+Strategy: Prefetch
+Chunk size: 16777216 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 162.745 ms
+Copy time: 95.3527 ms
+Compute time: 35.722 ms
+Total time: 0.169446 s
+Throughput: 6.33679 GB/s
+Strategy: Pipeline
+Chunk size: 16777216 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 159.055 ms
+Copy time: 178.534 ms
+Compute time: 39.9108 ms
+Total time: 0.197255 s
+Throughput: 5.44341 GB/s
+Strategy: Sequential
+Chunk size: 16777216 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 159.89 ms
+Copy time: 185.538 ms
+Compute time: 32.9664 ms
+Total time: 0.394226 s
+Throughput: 2.72367 GB/s
+Strategy: Prefetch
+Chunk size: 16777216 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 155.263 ms
+Copy time: 185.639 ms
+Compute time: 48.1898 ms
+Total time: 0.256716 s
+Throughput: 4.1826 GB/s
+Strategy: Pipeline
+Chunk size: 16777216 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 180.424 ms
+Copy time: 179.67 ms
+Compute time: 70.7749 ms
+Total time: 0.255286 s
+Throughput: 4.20604 GB/s
+Strategy: Sequential
+Chunk size: 16777216 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 155.626 ms
+Copy time: 97.67 ms
+Compute time: 29.0994 ms
+Total time: 0.296532 s
+Throughput: 3.621 GB/s
+Strategy: Prefetch
+Chunk size: 16777216 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 185.724 ms
+Copy time: 154.539 ms
+Compute time: 36.9138 ms
+Total time: 0.245093 s
+Throughput: 4.38095 GB/s
+Strategy: Pipeline
+Chunk size: 16777216 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 152.312 ms
+Copy time: 90.1528 ms
+Compute time: 37.5025 ms
+Total time: 0.158472 s
+Throughput: 6.77558 GB/s
+Strategy: Sequential
+Chunk size: 67108864 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 161.487 ms
+Copy time: 91.611 ms
+Compute time: 10.2429 ms
+Total time: 0.269799 s
+Throughput: 3.97978 GB/s
+Strategy: Prefetch
+Chunk size: 67108864 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 180.934 ms
+Copy time: 92.4426 ms
+Compute time: 10.2513 ms
+Total time: 0.18857 s
+Throughput: 5.69412 GB/s
+Strategy: Pipeline
+Chunk size: 67108864 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 173.313 ms
+Copy time: 89.7894 ms
+Compute time: 12.1793 ms
+Total time: 0.18069 s
+Throughput: 5.94246 GB/s
+Strategy: Sequential
+Chunk size: 67108864 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 169.118 ms
+Copy time: 92.6067 ms
+Compute time: 9.86774 ms
+Total time: 0.278952 s
+Throughput: 3.8492 GB/s
+Strategy: Prefetch
+Chunk size: 67108864 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 171.628 ms
+Copy time: 93.6709 ms
+Compute time: 10.5211 ms
+Total time: 0.179898 s
+Throughput: 5.96862 GB/s
+Strategy: Pipeline
+Chunk size: 67108864 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 169.971 ms
+Copy time: 88.7209 ms
+Compute time: 12.2257 ms
+Total time: 0.17737 s
+Throughput: 6.05368 GB/s
+Strategy: Sequential
+Chunk size: 67108864 bytes
+Iterations: 10
+Total bytes: 1073741824
+Read time: 169.225 ms
+Copy time: 93.928 ms
+Compute time: 10.5374 ms
+Total time: 0.280802 s
+Throughput: 3.82384 GB/s
+Strategy: Prefetch
+Chunk size: 67108864 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 165.832 ms
+Copy time: 91.3474 ms
+Compute time: 11.0255 ms
+Total time: 0.173108 s
+Throughput: 6.20274 GB/s
+Strategy: Pipeline
+Chunk size: 67108864 bytes
+Iterations: 10
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 169.782 ms
+Copy time: 88.7851 ms
+Compute time: 12.7258 ms
+Total time: 0.177 s
+Throughput: 6.06635 GB/s
+Strategy: Sequential
+Chunk size: 67108864 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 156.904 ms
+Copy time: 91.1263 ms
+Compute time: 10.2396 ms
+Total time: 0.264286 s
+Throughput: 4.0628 GB/s
+Strategy: Prefetch
+Chunk size: 67108864 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 156.94 ms
+Copy time: 90.3479 ms
+Compute time: 10.6286 ms
+Total time: 0.164204 s
+Throughput: 6.53908 GB/s
+Strategy: Pipeline
+Chunk size: 67108864 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 158.83 ms
+Copy time: 88.7293 ms
+Compute time: 12.6309 ms
+Total time: 0.166929 s
+Throughput: 6.43231 GB/s
+Strategy: Sequential
+Chunk size: 67108864 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 158.408 ms
+Copy time: 91.276 ms
+Compute time: 10.1762 ms
+Total time: 0.266466 s
+Throughput: 4.02956 GB/s
+Strategy: Prefetch
+Chunk size: 67108864 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 174.261 ms
+Copy time: 91.7277 ms
+Compute time: 10.5999 ms
+Total time: 0.181993 s
+Throughput: 5.89989 GB/s
+Strategy: Pipeline
+Chunk size: 67108864 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 165.064 ms
+Copy time: 88.7359 ms
+Compute time: 12.1453 ms
+Total time: 0.172097 s
+Throughput: 6.23916 GB/s
+Strategy: Sequential
+Chunk size: 67108864 bytes
+Iterations: 100
+Total bytes: 1073741824
+Read time: 159.25 ms
+Copy time: 92.4712 ms
+Compute time: 10.59 ms
+Total time: 0.270227 s
+Throughput: 3.97348 GB/s
+Strategy: Prefetch
+Chunk size: 67108864 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 176.515 ms
+Copy time: 92.8388 ms
+Compute time: 10.8315 ms
+Total time: 0.183951 s
+Throughput: 5.83711 GB/s
+Strategy: Pipeline
+Chunk size: 67108864 bytes
+Iterations: 100
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 159.545 ms
+Copy time: 177.172 ms
+Compute time: 15.5743 ms
+Total time: 0.195142 s
+Throughput: 5.50235 GB/s
+Strategy: Sequential
+Chunk size: 67108864 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 170.938 ms
+Copy time: 182.659 ms
+Compute time: 26.7423 ms
+Total time: 0.388328 s
+Throughput: 2.76504 GB/s
+Strategy: Prefetch
+Chunk size: 67108864 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 159.753 ms
+Copy time: 181.377 ms
+Compute time: 28.5743 ms
+Total time: 0.23175 s
+Throughput: 4.63318 GB/s
+Strategy: Pipeline
+Chunk size: 67108864 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 166.749 ms
+Copy time: 177.306 ms
+Compute time: 32.4679 ms
+Total time: 0.203104 s
+Throughput: 5.28666 GB/s
+Strategy: Sequential
+Chunk size: 67108864 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 177.576 ms
+Copy time: 182.396 ms
+Compute time: 30.949 ms
+Total time: 0.404911 s
+Throughput: 2.6518 GB/s
+Strategy: Prefetch
+Chunk size: 67108864 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 170.929 ms
+Copy time: 93.9655 ms
+Compute time: 26.6476 ms
+Total time: 0.180173 s
+Throughput: 5.95952 GB/s
+Strategy: Pipeline
+Chunk size: 67108864 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 166.196 ms
+Copy time: 88.8559 ms
+Compute time: 28.0041 ms
+Total time: 0.174976 s
+Throughput: 6.13652 GB/s
+Strategy: Sequential
+Chunk size: 67108864 bytes
+Iterations: 1000
+Total bytes: 1073741824
+Read time: 170.252 ms
+Copy time: 95.5385 ms
+Compute time: 26.6622 ms
+Total time: 0.299934 s
+Throughput: 3.57993 GB/s
+Strategy: Prefetch
+Chunk size: 67108864 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 172.121 ms
+Copy time: 91.1138 ms
+Compute time: 26.7594 ms
+Total time: 0.180896 s
+Throughput: 5.93568 GB/s
+Strategy: Pipeline
+Chunk size: 67108864 bytes
+Iterations: 1000
+Buffer count: 2
+Total bytes: 1073741824
+Read time: 171.045 ms
+Copy time: 89.5114 ms
+Compute time: 27.7156 ms
+Total time: 0.179402 s
+Throughput: 5.98513 GB/s

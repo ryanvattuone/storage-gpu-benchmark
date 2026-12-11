@@ -63,11 +63,18 @@ def run_program(program, chunk, iterations, buffers, access, io_mode):
             if len(words) > 0:
                 values[name] = words[0]
 
-    needed = ["Read time", "Copy time", "Compute time", "Total time", "Throughput"]
+    needed = ["Read time", "Copy time", "Compute time", "Total time", "Throughput", "Total bytes"]
     for name in needed:
         if name not in values:
             print("  missing", name, "in output of:", " ".join(command))
             return None
+
+    expected_bytes = os.path.getsize(DATASET)
+
+    if values["Total bytes"] != str(expected_bytes):
+        print("Incorrect byte count:", values["Total bytes"])
+        print("Expected:", expected_bytes)
+        return None
 
     return values
 
@@ -114,7 +121,7 @@ with open(OUTPUT, "w", newline="") as f:
                 clear_cache()
                 values = run_program(program, chunk, iterations, program_buffers, access, io_mode)
                 if values is None:
-                    continue
+                    sys.exit("Benchmark failed. Stopping experiments.")
 
                 row = {
                     "strategy": program,

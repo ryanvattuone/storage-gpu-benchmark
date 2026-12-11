@@ -1,5 +1,4 @@
 #include <iostream>
-#include <fstream>
 #include <chrono>
 #include <cstdint>
 #include <cstdlib>
@@ -11,6 +10,7 @@
 #include <cuda_runtime.h>
 #include "../include/kernels.cuh"
 #include "../include/verify.cuh"
+#include "../include/storage.h"
 
 #define CUDA_CHECK(call)                                      \
     do {                                                      \
@@ -29,6 +29,8 @@ int main(int argc, char** argv) {
     size_t chunk_size = argc > 2 ? std::stoull(argv[2]) : 1048576;
     int iterations = argc > 3 ? std::stoi(argv[3]) : 10;
     const int BUFFER_COUNT = argc > 4 ? std::stoi(argv[4]) : 2;
+    std::string access = argc > 5 ? argv[5] : "sequential";
+    std::string io_mode = argc > 6 ? argv[6] : "buffered";
 
     const bool verify = std::getenv("VERIFY") != nullptr;
 
@@ -38,13 +40,18 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    // Open the dataset
-    std::ifstream file(filename, std::ios::binary);
-
-    if (!file) {
-        std::cerr << "Failed to open dataset\n";
+    if ((access != "sequential" && access != "random") ||
+        (io_mode != "buffered" && io_mode != "direct")) {
+        std::cerr << "Access must be sequential or random, I/O mode must be buffered or direct\n";
         return 1;
     }
+
+    // Open the dataset
+    StorageReader reader(filename, io_mode == "direct");
+    std::vector<uint64_t> offsets = chunkOffsets(
+        reader.size(), chunk_size, access == "random", 42
+    );
+    size_t next_chunk = 0;
 
     // Allocate configurable CPU buffers and one GPU buffer
     std::vector<uint32_t*> host_buffers(BUFFER_COUNT);
@@ -60,7 +67,7 @@ int main(int argc, char** argv) {
     std::vector<int> ready(BUFFER_COUNT, 0);
     std::vector<size_t> bytes_in_buffer(BUFFER_COUNT, 0);
 
-    bool finished = false;
+    int readers_done = 0;
     bool read_error = false;
 
     // Thread synchronization
@@ -82,66 +89,75 @@ int main(int argc, char** argv) {
 
     auto total_start = Clock::now();
 
-    // PRODUCER THREAD: Read upcoming chunks
-    std::thread producer([&]() {
-        int write_index = 0;
+    // READER THREADS: one per buffer, each reads the next unread chunk
+    auto readChunks = [&](int index) {
+        double my_read_time = 0;
 
         while (true) {
-            // Wait until a buffer becomes available
+            uint64_t offset = 0;
+            bool have_chunk = false;
+
+            // Wait until this thread's buffer is free, then claim a chunk
             {
                 std::unique_lock<std::mutex> lock(mtx);
 
                 cv.wait(lock, [&]() {
-                    return !ready[write_index];
+                    return !ready[index];
                 });
+
+                if (next_chunk < offsets.size() && !read_error) {
+                    offset = offsets[next_chunk];
+                    next_chunk++;
+                    have_chunk = true;
+                }
+            }
+
+            if (!have_chunk) {
+                break;
             }
 
             // Storage -> CPU memory
             auto read_start = Clock::now();
 
-            file.read(
-                reinterpret_cast<char*>(host_buffers[write_index]),
-                chunk_size
+            size_t bytes_read = reader.readChunk(
+                host_buffers[index], chunk_size, offset
             );
-
-            size_t bytes_read = file.gcount();
 
             auto read_end = Clock::now();
 
-            read_time += std::chrono::duration<double, std::milli>(
+            my_read_time += std::chrono::duration<double, std::milli>(
                 read_end - read_start
             ).count();
 
-            // Check for errors or incomplete integers
-            bool failed = file.bad() ||
-                          (file.fail() && !file.eof()) ||
-                          bytes_read % sizeof(uint32_t) != 0;
-
-            if (failed || bytes_read == 0) {
-                {
-                    std::lock_guard<std::mutex> lock(mtx);
-                    finished = true;
-                    read_error = failed;
-                }
-
-                cv.notify_all();
-                break;
-            }
-
-            // Mark the buffer as ready for consumption
+            // Mark the buffer as ready, or record an incomplete integer
             {
                 std::lock_guard<std::mutex> lock(mtx);
 
-                bytes_in_buffer[write_index] = bytes_read;
-                ready[write_index] = true;
+                if (bytes_read == 0 || bytes_read % sizeof(uint32_t) != 0) {
+                    read_error = true;
+                } else {
+                    bytes_in_buffer[index] = bytes_read;
+                    ready[index] = true;
+                }
             }
 
             cv.notify_all();
-
-            // Move to the next buffer
-            write_index = (write_index + 1) % BUFFER_COUNT;
         }
-    });
+
+        {
+            std::lock_guard<std::mutex> lock(mtx);
+            readers_done++;
+            read_time += my_read_time;
+        }
+
+        cv.notify_all();
+    };
+
+    std::vector<std::thread> readers;
+
+    for (int i = 0; i < BUFFER_COUNT; i++) {
+        readers.push_back(std::thread(readChunks, i));
+    }
 
     // CONSUMER: Main thread handles GPU operations
     int read_index = 0;
@@ -149,19 +165,33 @@ int main(int argc, char** argv) {
     while (true) {
         size_t bytes_read;
 
-        // Wait for the next chunk to become available
+        // Wait for any filled buffer
         {
             std::unique_lock<std::mutex> lock(mtx);
 
+            int found = -1;
+
             cv.wait(lock, [&]() {
-                return ready[read_index] || finished;
+                found = -1;
+
+                for (int k = 0; k < BUFFER_COUNT; k++) {
+                    int i = (read_index + k) % BUFFER_COUNT;
+
+                    if (ready[i]) {
+                        found = i;
+                        break;
+                    }
+                }
+
+                return found != -1 || readers_done == BUFFER_COUNT;
             });
 
-            // Stop once all available chunks are processed
-            if (!ready[read_index] && finished) {
+            // Stop once all readers are done and no buffer is left
+            if (found == -1) {
                 break;
             }
 
+            read_index = found;
             bytes_read = bytes_in_buffer[read_index];
         }
 
@@ -241,8 +271,10 @@ int main(int argc, char** argv) {
         read_index = (read_index + 1) % BUFFER_COUNT;
     }
 
-    // Wait for the producer thread to finish
-    producer.join();
+    // Wait for the reader threads to finish
+    for (int i = 0; i < BUFFER_COUNT; i++) {
+        readers[i].join();
+    }
 
     auto total_end = Clock::now();
 
@@ -258,6 +290,8 @@ int main(int argc, char** argv) {
         std::cout << "Chunk size: " << chunk_size << " bytes\n";
         std::cout << "Iterations: " << iterations << "\n";
         std::cout << "Buffer count: " << BUFFER_COUNT << "\n";
+        std::cout << "Access: " << access << "\n";
+        std::cout << "I/O mode: " << io_mode << "\n";
         std::cout << "Total bytes: " << total_bytes << "\n";
         std::cout << "Read time: " << read_time << " ms\n";
         std::cout << "Copy time: " << copy_time << " ms\n";

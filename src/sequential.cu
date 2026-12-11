@@ -1,12 +1,13 @@
 #include <iostream>
-#include <fstream>
 #include <chrono>
 #include <cstdint>
 #include <cstdlib>
 #include <string>
+#include <vector>
 #include <cuda_runtime.h>
 #include "../include/kernels.cuh"
 #include "../include/verify.cuh"
+#include "../include/storage.h"
 
 #define CUDA_CHECK(call)                                      \
     do {                                                      \
@@ -24,6 +25,8 @@ int main(int argc, char** argv) {
     const char* filename = argc > 1 ? argv[1] : "data/dataset.bin";
     size_t chunk_size = argc > 2 ? std::stoull(argv[2]) : 1048576;
     int iterations = argc > 3 ? std::stoi(argv[3]) : 10;
+    std::string access = argc > 5 ? argv[5] : "sequential";
+    std::string io_mode = argc > 6 ? argv[6] : "buffered";
 
     const bool verify = std::getenv("VERIFY") != nullptr;
 
@@ -33,13 +36,18 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    // Open the dataset
-    std::ifstream file(filename, std::ios::binary);
-
-    if (!file) {
-        std::cerr << "Failed to open dataset\n";
+    if ((access != "sequential" && access != "random") ||
+        (io_mode != "buffered" && io_mode != "direct")) {
+        std::cerr << "Access must be sequential or random, I/O mode must be buffered or direct\n";
         return 1;
     }
+
+    // Open the dataset
+    StorageReader reader(filename, io_mode == "direct");
+    std::vector<uint64_t> offsets = chunkOffsets(
+        reader.size(), chunk_size, access == "random", 42
+    );
+    size_t next_chunk = 0;
 
     // Allocate CPU and GPU buffers
     uint32_t* host_buffer;
@@ -66,12 +74,14 @@ int main(int argc, char** argv) {
         // Stage 1: Storage -> CPU memory
         auto read_start = Clock::now();
 
-        file.read(
-            reinterpret_cast<char*>(host_buffer),
-            chunk_size
-        );
+        size_t bytes_read = 0;
 
-        size_t bytes_read = file.gcount();
+        if (next_chunk < offsets.size()) {
+            bytes_read = reader.readChunk(
+                host_buffer, chunk_size, offsets[next_chunk]
+            );
+            next_chunk++;
+        }
 
         auto read_end = Clock::now();
 
@@ -79,10 +89,8 @@ int main(int argc, char** argv) {
             read_end - read_start
         ).count();
 
-        // Check for errors or incomplete integers
-        if (file.bad() ||
-            (file.fail() && !file.eof()) ||
-            bytes_read % sizeof(uint32_t) != 0) {
+        // Check for incomplete integers
+        if (bytes_read % sizeof(uint32_t) != 0) {
 
             read_error = true;
             break;
@@ -161,6 +169,8 @@ int main(int argc, char** argv) {
         std::cout << "Chunk size: " << chunk_size << " bytes\n";
         std::cout << "Iterations: " << iterations << "\n";
         std::cout << "Buffer count: 1\n";
+        std::cout << "Access: " << access << "\n";
+        std::cout << "I/O mode: " << io_mode << "\n";
         std::cout << "Total bytes: " << total_bytes << "\n";
         std::cout << "Read time: " << read_time << " ms\n";
         std::cout << "Copy time: " << copy_time << " ms\n";

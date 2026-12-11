@@ -1,18 +1,19 @@
 NVCC = nvcc
-NVCCFLAGS = -O3 -arch=sm_89 -Xcompiler -pthread
+ARCH = sm_89
+NVCCFLAGS = -O3 -arch=$(ARCH) -Xcompiler -pthread
 
 .PHONY: all clean
 
 all: sequential prefetch pipeline
 
-sequential: src/sequential.cu include/kernels.cuh include/verify.cuh
-	$(NVCC) $(NVCCFLAGS) src/sequential.cu -o sequential
+sequential: src/sequential.cu src/storage.cpp include/kernels.cuh include/verify.cuh include/storage.h
+	$(NVCC) $(NVCCFLAGS) src/sequential.cu src/storage.cpp -o sequential
 
-prefetch: src/prefetch.cu include/kernels.cuh include/verify.cuh
-	$(NVCC) $(NVCCFLAGS) src/prefetch.cu -o prefetch
+prefetch: src/prefetch.cu src/storage.cpp include/kernels.cuh include/verify.cuh include/storage.h
+	$(NVCC) $(NVCCFLAGS) src/prefetch.cu src/storage.cpp -o prefetch
 
-pipeline: src/pipeline.cu include/kernels.cuh include/verify.cuh
-	$(NVCC) $(NVCCFLAGS) src/pipeline.cu -o pipeline
+pipeline: src/pipeline.cu src/storage.cpp include/kernels.cuh include/verify.cuh include/storage.h
+	$(NVCC) $(NVCCFLAGS) src/pipeline.cu src/storage.cpp -o pipeline
 
 clean:
 	rm -f sequential prefetch pipeline

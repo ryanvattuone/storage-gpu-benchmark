@@ -1,0 +1,468 @@
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 1
+Access: sequential
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 7.82635 ms
+Copy time: 11.5209 ms
+Compute time: 12.1939 ms
+Total time: 0.0800477 s
+Throughput: 0.20959 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 1
+Access: sequential
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 3.18232 ms
+Copy time: 13.9678 ms
+Compute time: 13.489 ms
+Total time: 0.1019 s
+Throughput: 0.164643 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 1
+Access: sequential
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 2.83293 ms
+Copy time: 11.0651 ms
+Compute time: 20.6623 ms
+Total time: 0.112123 s
+Throughput: 0.149633 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 2
+Access: sequential
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 3.93171 ms
+Copy time: 10.5583 ms
+Compute time: 12.8071 ms
+Total time: 0.0820183 s
+Throughput: 0.204555 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 2
+Access: sequential
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 3.01202 ms
+Copy time: 10.7133 ms
+Compute time: 10.0002 ms
+Total time: 0.0683192 s
+Throughput: 0.245571 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 4
+Access: sequential
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 2.17988 ms
+Copy time: 10.0308 ms
+Compute time: 10.6964 ms
+Total time: 0.0818138 s
+Throughput: 0.205066 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 4
+Access: sequential
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 2.72325 ms
+Copy time: 12.584 ms
+Compute time: 12.6331 ms
+Total time: 0.0708109 s
+Throughput: 0.23693 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 8
+Access: sequential
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 2.01124 ms
+Copy time: 10.9048 ms
+Compute time: 10.1191 ms
+Total time: 0.0936749 s
+Throughput: 0.179101 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 8
+Access: sequential
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 3.06473 ms
+Copy time: 11.0484 ms
+Compute time: 9.41613 ms
+Total time: 0.081539 s
+Throughput: 0.205757 GB/s
+Verification: PASSED
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 1
+Access: sequential
+I/O mode: direct
+Total bytes: 16777216
+Read time: 62.2895 ms
+Copy time: 10.7431 ms
+Compute time: 9.22864 ms
+Total time: 0.13177 s
+Throughput: 0.127322 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 1
+Access: sequential
+I/O mode: direct
+Total bytes: 16777216
+Read time: 70.8966 ms
+Copy time: 10.6805 ms
+Compute time: 15.0105 ms
+Total time: 0.108497 s
+Throughput: 0.154632 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 1
+Access: sequential
+I/O mode: direct
+Total bytes: 16777216
+Read time: 59.6323 ms
+Copy time: 9.66957 ms
+Compute time: 9.9223 ms
+Total time: 0.120936 s
+Throughput: 0.138728 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 2
+Access: sequential
+I/O mode: direct
+Total bytes: 16777216
+Read time: 79.1419 ms
+Copy time: 12.4945 ms
+Compute time: 12.5308 ms
+Total time: 0.0894639 s
+Throughput: 0.187531 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 2
+Access: sequential
+I/O mode: direct
+Total bytes: 16777216
+Read time: 63.5371 ms
+Copy time: 10.4322 ms
+Compute time: 10.1132 ms
+Total time: 0.0794312 s
+Throughput: 0.211217 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 4
+Access: sequential
+I/O mode: direct
+Total bytes: 16777216
+Read time: 74.4503 ms
+Copy time: 11.328 ms
+Compute time: 10.1697 ms
+Total time: 0.0887674 s
+Throughput: 0.189002 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 4
+Access: sequential
+I/O mode: direct
+Total bytes: 16777216
+Read time: 85.1335 ms
+Copy time: 13.7966 ms
+Compute time: 16.6232 ms
+Total time: 0.0835936 s
+Throughput: 0.2007 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 8
+Access: sequential
+I/O mode: direct
+Total bytes: 16777216
+Read time: 82.7816 ms
+Copy time: 13.1725 ms
+Compute time: 10.4578 ms
+Total time: 0.106087 s
+Throughput: 0.158145 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 8
+Access: sequential
+I/O mode: direct
+Total bytes: 16777216
+Read time: 99.4595 ms
+Copy time: 14.5217 ms
+Compute time: 11.672 ms
+Total time: 0.0921971 s
+Throughput: 0.181971 GB/s
+Verification: PASSED
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 1
+Access: random
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 1.82354 ms
+Copy time: 11.539 ms
+Compute time: 11.6781 ms
+Total time: 0.0648712 s
+Throughput: 0.258623 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 1
+Access: random
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 2.04411 ms
+Copy time: 9.79082 ms
+Compute time: 9.91142 ms
+Total time: 0.0680735 s
+Throughput: 0.246457 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 1
+Access: random
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 2.45079 ms
+Copy time: 11.885 ms
+Compute time: 11.6894 ms
+Total time: 0.0736162 s
+Throughput: 0.227901 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 2
+Access: random
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 2.43074 ms
+Copy time: 11.2259 ms
+Compute time: 10.5479 ms
+Total time: 0.0813972 s
+Throughput: 0.206115 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 2
+Access: random
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 2.9067 ms
+Copy time: 15.3248 ms
+Compute time: 11.5005 ms
+Total time: 0.0708711 s
+Throughput: 0.236729 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 4
+Access: random
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 2.32406 ms
+Copy time: 10.812 ms
+Compute time: 10.9679 ms
+Total time: 0.0837256 s
+Throughput: 0.200383 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 4
+Access: random
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 2.8567 ms
+Copy time: 10.0667 ms
+Compute time: 8.57373 ms
+Total time: 0.0619798 s
+Throughput: 0.270689 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 8
+Access: random
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 2.17928 ms
+Copy time: 12.1641 ms
+Compute time: 15.0906 ms
+Total time: 0.111621 s
+Throughput: 0.150306 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 8
+Access: random
+I/O mode: buffered
+Total bytes: 16777216
+Read time: 2.69493 ms
+Copy time: 11.6521 ms
+Compute time: 10.0504 ms
+Total time: 0.0774274 s
+Throughput: 0.216683 GB/s
+Verification: PASSED
+Strategy: Sequential
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 1
+Access: random
+I/O mode: direct
+Total bytes: 16777216
+Read time: 52.3564 ms
+Copy time: 9.94752 ms
+Compute time: 8.40115 ms
+Total time: 0.117356 s
+Throughput: 0.142959 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 1
+Access: random
+I/O mode: direct
+Total bytes: 16777216
+Read time: 59.1572 ms
+Copy time: 11.8306 ms
+Compute time: 12.3996 ms
+Total time: 0.100345 s
+Throughput: 0.167195 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 1
+Access: random
+I/O mode: direct
+Total bytes: 16777216
+Read time: 65.9677 ms
+Copy time: 11.4962 ms
+Compute time: 18.9783 ms
+Total time: 0.155457 s
+Throughput: 0.107922 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 2
+Access: random
+I/O mode: direct
+Total bytes: 16777216
+Read time: 75.3124 ms
+Copy time: 12.8977 ms
+Compute time: 11.0685 ms
+Total time: 0.0875896 s
+Throughput: 0.191544 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 2
+Access: random
+I/O mode: direct
+Total bytes: 16777216
+Read time: 62.3578 ms
+Copy time: 13.0321 ms
+Compute time: 11.09 ms
+Total time: 0.0814118 s
+Throughput: 0.206079 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 4
+Access: random
+I/O mode: direct
+Total bytes: 16777216
+Read time: 82.7222 ms
+Copy time: 11.1354 ms
+Compute time: 12.6077 ms
+Total time: 0.0873124 s
+Throughput: 0.192152 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 4
+Access: random
+I/O mode: direct
+Total bytes: 16777216
+Read time: 71.9799 ms
+Copy time: 13.4468 ms
+Compute time: 11.8861 ms
+Total time: 0.072048 s
+Throughput: 0.232862 GB/s
+Verification: PASSED
+Strategy: Prefetch
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 8
+Access: random
+I/O mode: direct
+Total bytes: 16777216
+Read time: 75.3409 ms
+Copy time: 12.71 ms
+Compute time: 10.8888 ms
+Total time: 0.100509 s
+Throughput: 0.166922 GB/s
+Verification: PASSED
+Strategy: Pipeline
+Chunk size: 65536 bytes
+Iterations: 10
+Buffer count: 8
+Access: random
+I/O mode: direct
+Total bytes: 16777216
+Read time: 82.7782 ms
+Copy time: 11.4198 ms
+Compute time: 10.1627 ms
+Total time: 0.0813685 s
+Throughput: 0.206188 GB/s
+Verification: PASSED
